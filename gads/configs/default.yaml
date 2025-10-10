@@ -1,0 +1,64 @@
+# Default GADS Configuration
+
+run:
+  seed: 42
+  fps: 60
+  resolution: [1280, 720]
+  duration_s: 30.0
+  output_format: "png"  # png or numpy
+
+# Scene generation settings
+scene:
+  background_color: [64, 128, 192]  # RGB
+  enable_ui_overlay: true
+  enable_moving_objects: true
+  object_count: 5
+
+# Anomaly injection configuration
+inject:
+  - type: "SYS_BLACK"
+    start_s: 5.0
+    duration_s: 1.0
+    severity: "high"
+    params: {}
+  
+  - type: "PERF_FREEZE"
+    start_s: 15.0
+    duration_s: 2.0
+    severity: "med"
+    params:
+      freeze_frames: 120  # 2 seconds at 60fps
+
+# Detection settings
+detect:
+  frame_stack: 4
+  enable_cnn: false
+  preprocessing:
+    resize_target: [224, 224]
+    normalize: true
+  
+  thresholds:
+    # Black/white screen detection
+    black_luminance_max: 10.0
+    white_luminance_min: 245.0
+    luminance_variance_min: 2.0
+    
+    # Frame freeze detection
+    freeze_ssim_threshold: 0.995
+    freeze_min_frames: 30  # 0.5 seconds at 60fps
+    
+    # Screen tearing detection
+    tear_edge_threshold: 50.0
+    tear_min_discontinuity: 0.3
+
+# Output configuration
+output_dir: "./runs/default"
+save_screenshots: true
+screenshot_format: "png"
+log_level: "INFO"
+
+# Performance settings
+performance:
+  max_memory_mb: 1024
+  enable_profiling: false
+  target_latency_ms: 8.0
